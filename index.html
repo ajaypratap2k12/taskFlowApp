@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="logo">
+          <span class="logo-icon">⬡</span>
+          <span class="logo-text">TaskFlow</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-filter="all">
+            <span class="nav-icon">▦</span> All Tasks
+            <span class="nav-count" id="count-all">0</span>
+          </a>
+          <a href="#" class="nav-item" data-filter="today">
+            <span class="nav-icon">◷</span> Due Today
+            <span class="nav-count" id="count-today">0</span>
+          </a>
+          <a href="#" class="nav-item" data-filter="high">
+            <span class="nav-icon">▲</span> High Priority
+            <span class="nav-count" id="count-high">0</span>
+          </a>
+          <a href="#" class="nav-item" data-filter="done">
+            <span class="nav-icon">✓</span> Completed
+            <span class="nav-count" id="count-done">0</span>
+          </a>
+        </nav>
+      </div>
+      <div class="sidebar-stats">
+        <div class="stat-ring">
+          <svg viewBox="0 0 64 64" class="ring-svg">
+            <circle cx="32" cy="32" r="28" class="ring-track"/>
+            <circle cx="32" cy="32" r="28" class="ring-fill" id="progress-ring"/>
+          </svg>
+          <div class="ring-label">
+            <span id="pct">0%</span>
+            <small>done</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <h1 class="page-title">My Tasks</h1>
+          <span class="page-sub" id="task-summary">Loading...</span>
+        </div>
+        <div class="top-bar-right">
+          <div class="filter-row">
+            <select class="select-input" id="priority-filter">
+              <option value="all">All Priorities</option>
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <select class="select-input" id="sort-select">
+              <option value="created">Date Added</option>
+              <option value="due">Due Date</option>
+              <option value="priority">Priority</option>
+              <option value="alpha">A → Z</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- ADD TASK FORM -->
+      <div class="add-task-card">
+        <div class="add-task-row">
+          <input type="text" id="task-title" class="task-input" placeholder="What needs to be done?" maxlength="120"/>
+          <input type="date" id="task-due" class="date-input"/>
+          <select id="task-priority" class="select-input">
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+            <option value="high">High</option>
+            <option value="critical">Critical</option>
+          </select>
+          <button class="btn-add" id="add-btn">Add Task</button>
+        </div>
+        <div class="add-task-tags">
+          <input type="text" id="task-tags" class="tags-input" placeholder="Tags: design, backend, ux  (comma separated)"/>
+        </div>
+      </div>
+
+      <!-- TASK LIST -->
+      <div class="task-list" id="task-list">
+        <!-- tasks rendered by JS -->
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div class="empty-state" id="empty-state" style="display:none;">
+        <div class="empty-icon">◎</div>
+        <p>No tasks here yet.</p>
+        <small>Add one above to get started.</small>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- EDIT MODAL -->
+  <div class="modal-overlay" id="modal" style="display:none;">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Edit Task</h2>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="edit-title" class="task-input" placeholder="Task title"/>
+        <input type="date" id="edit-due" class="date-input"/>
+        <select id="edit-priority" class="select-input">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="critical">Critical</option>
+        </select>
+        <input type="text" id="edit-tags" class="tags-input" placeholder="Tags (comma separated)"/>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-cancel">Cancel</button>
+        <button class="btn-add" id="modal-save">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
